@@ -1,7 +1,4 @@
 go victorydevice simflags="-P 8 -160"
-# sic vd-mosfet - identical structure, mesh and doping to ../silicon/silicon.in
-# only the material and the physics models differ
-# mesh WIDTH=8333333 um with the 12 um half cell gives 1 cm2, currents read as a/cm2
 
 # mesh
 MESH WIDTH=8333333
@@ -31,11 +28,9 @@ electrode name=source material=aluminum x.min=10.7 x.max=12 y.min=-0.6 y.max=0
 electrode name=drain bottom
 
 # doping
-# drift region, one uniform background under the whole cell
+# drift region
 doping uniform n.type conc=1.2e14 x.min=0 x.max=12 y.min=0 y.max=104
-# p-base with a gaussian roll-off so the junction corner is rounded instead of a sharp box corner
-# the roll-off reaches the drift doping 3.67 sigma outside the box (sigma = 0.5 um, so 1.83 um)
-# so the plateau box is pulled in by that much and the metallurgical junction stays at x=8 and y=3
+# p-base
 doping gaussian p.type conc=1e17 x.min=9.83 x.max=12 y.min=0 y.max=1.17 xn.characteristic=0.5 yp.characteristic=0.5
 # n+ source
 doping uniform n.type conc=1e19 x.min=10 x.max=11 y.min=0 y.max=0.3
@@ -137,7 +132,6 @@ save outf=sic_mosfet_family.str
 victoryvisual sic_mosfet_family.str
 
 # near-threshold output family
-# sic threshold is about 5 to 6 v by hand, recenter these on vt from the transfer curve
 solve init
 solve vdrain=0
 # vg = 5 v
@@ -209,9 +203,6 @@ victoryvisual sic_mosfet_nt_family.str
 solve init
 solve vgate=0 vdrain=0
 log outf=sic_mosfet_reverse.log
-# sic diode with this drift broke down near 18.7 kv and the mosfet should land a bit below that
-# 20 v steps up to 10 kv then 5 v steps so the ramp finishes in a sane number of solves
-# ion.stop ends the ramp at breakdown so the second ramp is allowed to overshoot
 solve vdrain=0 vstep=20 vfinal=9980 name=drain ionizint ion.stop ion.crit=1.0
 solve vdrain=10000 vstep=5 vfinal=22000 name=drain ionizint ion.stop ion.crit=1.0
 log off
