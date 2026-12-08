@@ -62,79 +62,79 @@ victoryvisual sic_mosfet_transfer.log
 # output family
 solve init
 solve vdrain=0
+# vg = 20 v
+solve vgate=0 vstep=2 vfinal=20 name=gate
+log outf=sic_mosfet_output_vg20.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
+log off
+solve init
+solve vdrain=0
 # vg = 2 v
 solve vgate=2
 log outf=sic_mosfet_output_vg02.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 4 v
 solve vgate=4
 log outf=sic_mosfet_output_vg04.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6 v
 solve vgate=6
 log outf=sic_mosfet_output_vg06.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 8 v
 solve vgate=8
 log outf=sic_mosfet_output_vg08.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 10 v
 solve vgate=10
 log outf=sic_mosfet_output_vg10.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 12 v
 solve vgate=12
 log outf=sic_mosfet_output_vg12.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 14 v
 solve vgate=14
 log outf=sic_mosfet_output_vg14.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 16 v
 solve vgate=16
 log outf=sic_mosfet_output_vg16.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 18 v
 solve vgate=18
 log outf=sic_mosfet_output_vg18.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
-# vg = 20 v
-solve vgate=20
-log outf=sic_mosfet_output_vg20.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
-log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 save outf=sic_mosfet_family.str
 victoryvisual sic_mosfet_family.str
-
-# reverse blocking
-solve init
-solve vgate=0 vdrain=0
-log outf=sic_mosfet_reverse.log
-# sic diode with this drift broke down near 18.7 kv so the ramp is coarse and then fine
-# ion.stop ends the ramp at breakdown so the second ramp is allowed to overshoot
-solve vdrain=0 vstep=2 vfinal=15998 name=drain ionizint ion.stop ion.crit=1.0
-solve vdrain=16000 vstep=0.2 vfinal=22000 name=drain ionizint ion.stop ion.crit=1.0
-log off
-save outf=sic_mosfet_reverse.str
-victoryvisual sic_mosfet_reverse.log
 
 # near-threshold output family
 # sic threshold is about 5 to 6 v by hand, recenter these on vt from the transfer curve
@@ -143,56 +143,78 @@ solve vdrain=0
 # vg = 5 v
 solve vgate=5.0
 log outf=sic_mosfet_nt_vg5p00.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.25 v
 solve vgate=5.25
 log outf=sic_mosfet_nt_vg5p25.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.5 v
 solve vgate=5.5
 log outf=sic_mosfet_nt_vg5p50.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.75 v
 solve vgate=5.75
 log outf=sic_mosfet_nt_vg5p75.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6 v
 solve vgate=6.0
 log outf=sic_mosfet_nt_vg6p00.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.25 v
 solve vgate=6.25
 log outf=sic_mosfet_nt_vg6p25.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.5 v
 solve vgate=6.5
 log outf=sic_mosfet_nt_vg6p50.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.75 v
 solve vgate=6.75
 log outf=sic_mosfet_nt_vg6p75.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
-solve vdrain=59 vstep=-1 vfinal=0 name=drain
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 7 v
 solve vgate=7.0
 log outf=sic_mosfet_nt_vg7p00.log
-solve vdrain=0.5 vstep=0.5 vfinal=60 name=drain
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=6 vstep=2 vfinal=60 name=drain
 log off
 save outf=sic_mosfet_nt_family.str
 victoryvisual sic_mosfet_nt_family.str
+
+# reverse blocking
+solve init
+solve vgate=0 vdrain=0
+log outf=sic_mosfet_reverse.log
+# sic diode with this drift broke down near 18.7 kv and the mosfet should land a bit below that
+# 20 v steps up to 10 kv then 5 v steps so the ramp finishes in a sane number of solves
+# ion.stop ends the ramp at breakdown so the second ramp is allowed to overshoot
+solve vdrain=0 vstep=20 vfinal=9980 name=drain ionizint ion.stop ion.crit=1.0
+solve vdrain=10000 vstep=5 vfinal=22000 name=drain ionizint ion.stop ion.crit=1.0
+log off
+save outf=sic_mosfet_reverse.str
+victoryvisual sic_mosfet_reverse.log
 quit
