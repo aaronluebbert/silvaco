@@ -2,8 +2,8 @@ go victorydevice simflags="-P 8 -160"
 
 # mesh
 MESH WIDTH=8333333
-X.MESH loc=0    spacing=0.25
-X.MESH loc=7.5  spacing=0.25
+X.MESH loc=0    spacing=1.0
+X.MESH loc=6.0  spacing=1.0
 X.MESH loc=8.0  spacing=0.1
 X.MESH loc=10.5 spacing=0.1
 X.MESH loc=11.0 spacing=0.1
@@ -14,7 +14,8 @@ Y.MESH loc=0     spacing=0.005
 Y.MESH loc=0.3   spacing=0.05
 Y.MESH loc=1.0   spacing=0.1
 Y.MESH loc=3.0   spacing=0.1
-Y.MESH loc=20    spacing=1
+Y.MESH loc=20    spacing=4
+Y.MESH loc=100   spacing=4
 Y.MESH loc=104   spacing=1
 Y.MESH loc=106   spacing=1
 
