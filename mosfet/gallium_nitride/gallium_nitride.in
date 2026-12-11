@@ -1,0 +1,204 @@
+go victorydevice simflags="-P 8 -160"
+
+# mesh
+MESH WIDTH=8333333
+X.MESH loc=0    spacing=1.5
+X.MESH loc=5.0  spacing=1.5
+X.MESH loc=8.0  spacing=0.2
+X.MESH loc=10.0 spacing=0.1
+X.MESH loc=10.5 spacing=0.1
+X.MESH loc=11.0 spacing=0.1
+X.MESH loc=12.0 spacing=0.2
+Y.MESH loc=-0.6  spacing=0.2
+Y.MESH loc=-0.05 spacing=0.025
+Y.MESH loc=0     spacing=0.005
+Y.MESH loc=0.3   spacing=0.05
+Y.MESH loc=1.0   spacing=0.15
+Y.MESH loc=3.0   spacing=0.2
+Y.MESH loc=20    spacing=5
+Y.MESH loc=100   spacing=5
+Y.MESH loc=104   spacing=1.5
+Y.MESH loc=106   spacing=1.5
+
+# regions
+REGION number=1 material=GaN
+REGION number=2 material=SiO2 y.max=0
+
+# electrodes
+electrode name=gate material=polysilicon x.min=0 x.max=10.3 y.min=-0.55 y.max=-0.05
+electrode name=source material=aluminum x.min=10.7 x.max=12 y.min=-0.6 y.max=0
+electrode name=drain bottom
+
+# doping
+# drift region
+doping uniform n.type conc=1.2e14 x.min=0 x.max=12 y.min=0 y.max=104
+# p-base
+doping gaussian p.type conc=1e17 x.min=9.83 x.max=12 y.min=0 y.max=1.17 xn.characteristic=0.5 yp.characteristic=0.5
+# n+ source
+doping uniform n.type conc=1e19 x.min=10 x.max=11 y.min=0 y.max=0.3
+# p+ body contact
+doping uniform p.type conc=1e19 x.min=11 x.max=12 y.min=0 y.max=0.5
+# n+ substrate
+doping uniform n.type conc=1e19 x.min=0 x.max=12 y.min=104 y.max=106
+# c-axis is along y, the direction current flows in this cell
+material material=GaN taun0=1e-6 taup0=1e-6 zeta=0 theta=0
+contact name=gate n.poly
+models print altcvt fldmob srh auger bgn
+impact anisotropic
+output con.band val.band
+
+# output family
+solve init
+solve vdrain=0
+# vg = 20 v
+solve vgate=0 vstep=2 vfinal=20 name=gate
+log outf=gan_mosfet_output_vg20.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve init
+solve vdrain=0
+# vg = 2 v
+solve vgate=2
+log outf=gan_mosfet_output_vg02.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 4 v
+solve vgate=4
+log outf=gan_mosfet_output_vg04.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 6 v
+solve vgate=6
+log outf=gan_mosfet_output_vg06.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 8 v
+solve vgate=8
+log outf=gan_mosfet_output_vg08.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 10 v
+solve vgate=10
+log outf=gan_mosfet_output_vg10.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 12 v
+solve vgate=12
+log outf=gan_mosfet_output_vg12.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 14 v
+solve vgate=14
+log outf=gan_mosfet_output_vg14.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 16 v
+solve vgate=16
+log outf=gan_mosfet_output_vg16.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 18 v
+solve vgate=18
+log outf=gan_mosfet_output_vg18.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+save outf=gan_mosfet_family.str
+victoryvisual gan_mosfet_family.str
+
+# near-threshold output family
+solve init
+solve vdrain=0
+# vg = 5 v
+solve vgate=5.0
+log outf=gan_mosfet_nt_vg5p00.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 5.25 v
+solve vgate=5.25
+log outf=gan_mosfet_nt_vg5p25.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 5.5 v
+solve vgate=5.5
+log outf=gan_mosfet_nt_vg5p50.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 5.75 v
+solve vgate=5.75
+log outf=gan_mosfet_nt_vg5p75.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 6 v
+solve vgate=6.0
+log outf=gan_mosfet_nt_vg6p00.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 6.25 v
+solve vgate=6.25
+log outf=gan_mosfet_nt_vg6p25.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 6.5 v
+solve vgate=6.5
+log outf=gan_mosfet_nt_vg6p50.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 6.75 v
+solve vgate=6.75
+log outf=gan_mosfet_nt_vg6p75.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+solve vdrain=40 vstep=-20 vfinal=0 name=drain
+# vg = 7 v
+solve vgate=7.0
+log outf=gan_mosfet_nt_vg7p00.log
+solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+save outf=gan_mosfet_nt_family.str
+victoryvisual gan_mosfet_nt_family.str
+
+# reverse blocking
+solve init
+solve vgate=0 vdrain=0
+log outf=gan_mosfet_reverse.log
+solve vdrain=0 vstep=100 vfinal=9900 name=drain ionizint ion.stop ion.crit=1.0
+solve vdrain=10000 vstep=50 vfinal=22000 name=drain ionizint ion.stop ion.crit=1.0
+log off
+save outf=gan_mosfet_reverse.str
+victoryvisual gan_mosfet_reverse.log
+quit
