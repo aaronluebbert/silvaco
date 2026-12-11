@@ -58,22 +58,8 @@ solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 solve init
 solve vdrain=0
-# vg = 2 v
-solve vgate=2
-log outf=sic_mosfet_output_vg02.log
-solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
-log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
-# vg = 4 v
-solve vgate=4
-log outf=sic_mosfet_output_vg04.log
-solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
-log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6 v
-solve vgate=6
+solve vgate=0 vstep=3 vfinal=6 name=gate
 log outf=sic_mosfet_output_vg06.log
 solve vdrain=0.1 vstep=0.1 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
