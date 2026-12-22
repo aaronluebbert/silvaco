@@ -1,0 +1,66 @@
+go victorydevice simflags="-P 8 -160"
+
+# mesh
+MESH WIDTH=8333333
+X.MESH loc=0    spacing=1.5
+X.MESH loc=5.0  spacing=1.5
+X.MESH loc=8.0  spacing=0.2
+X.MESH loc=10.0 spacing=0.1
+X.MESH loc=10.5 spacing=0.1
+X.MESH loc=11.0 spacing=0.1
+X.MESH loc=12.0 spacing=0.2
+Y.MESH loc=-0.6  spacing=0.2
+Y.MESH loc=-0.05 spacing=0.025
+Y.MESH loc=0     spacing=0.005
+Y.MESH loc=0.3   spacing=0.05
+Y.MESH loc=1.0   spacing=0.15
+Y.MESH loc=3.0   spacing=0.2
+Y.MESH loc=20    spacing=5
+Y.MESH loc=100   spacing=5
+Y.MESH loc=104   spacing=1.5
+Y.MESH loc=106   spacing=1.5
+
+# regions
+REGION number=1 material=SiC
+REGION number=2 material=SiO2 y.max=0
+
+# electrodes
+electrode name=gate material=polysilicon x.min=0 x.max=10.3 y.min=-0.55 y.max=-0.05
+electrode name=source material=aluminum x.min=10.7 x.max=12 y.min=-0.6 y.max=0
+electrode name=drain bottom
+
+# doping
+# drift region
+doping uniform n.type conc=1.2e14 x.min=0 x.max=12 y.min=0 y.max=104
+# p-base
+doping gaussian p.type conc=1e17 x.min=9.83 x.max=12 y.min=0 y.max=1.17 xn.characteristic=0.5 yp.characteristic=0.5
+# n+ source
+doping uniform n.type conc=1e19 x.min=10 x.max=11 y.min=0 y.max=0.3
+# p+ body contact
+doping uniform p.type conc=1e19 x.min=11 x.max=12 y.min=0 y.max=0.5
+# n+ substrate
+doping uniform n.type conc=1e19 x.min=0 x.max=12 y.min=104 y.max=106
+# c-axis is along y, the direction current flows in this cell
+material material=SiC taun0=1e-6 taup0=1e-6 zeta=0 theta=0
+contact name=gate n.poly
+models print altcvt fldmob srh auger bgn
+impact anisotropic
+output con.band val.band
+
+# reverse blocking - split out of the on-state deck so the forward sweeps do not wait on it
+solve init
+solve vgate=0 vdrain=0
+log outf=sic_mosfet_reverse.log
+# expected breakdown is about 18.7 kv - three ramps that get finer as it gets close
+# ion.stop ends the ramp at breakdown so later vfinal values only cap the sweep
+# ramp 1 - 100 v steps up to about 85 percent of expected
+solve vdrain=0 vstep=100 vfinal=15900 name=drain ionizint ion.stop ion.crit=1.0
+# ramp 2 - 10 v steps up to about 98 percent of expected
+solve vdrain=16000 vstep=10 vfinal=18290 name=drain ionizint ion.stop ion.crit=1.0
+# ramp 3 - 1 v steps until breakdown
+solve vdrain=18300 vstep=1 vfinal=19500 name=drain ionizint ion.stop ion.crit=1.0
+log off
+save outf=sic_mosfet_reverse.str
+victoryvisual sic_mosfet_reverse.log
+
+quit

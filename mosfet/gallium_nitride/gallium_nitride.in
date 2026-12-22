@@ -47,146 +47,151 @@ models print altcvt fldmob srh auger bgn
 impact anisotropic
 output con.band val.band
 
-# reverse blocking - runs first so breakdown does not wait on the forward sweeps
-solve init
-solve vgate=0 vdrain=0
-log outf=gan_mosfet_reverse.log
-# expected breakdown is a placeholder of about 18.7 kv (same as sic) - change the three breakpoints once gan is known
-# ion.stop ends the ramp at breakdown so later vfinal values only cap the sweep
-# ramp 1 - 100 v steps up to about 85 percent of expected
-solve vdrain=0 vstep=100 vfinal=15900 name=drain ionizint ion.stop ion.crit=1.0
-# ramp 2 - 10 v steps up to about 98 percent of expected
-solve vdrain=16000 vstep=10 vfinal=18290 name=drain ionizint ion.stop ion.crit=1.0
-# ramp 3 - 1 v steps until breakdown
-solve vdrain=18300 vstep=1 vfinal=22000 name=drain ionizint ion.stop ion.crit=1.0
-log off
-save outf=gan_mosfet_reverse.str
-victoryvisual gan_mosfet_reverse.log
-
-# output family
+# output family - every block starts from a fresh solve and ramps the gate up from zero
+# a sweep that fails to converge can not carry its bad state into the next block
+# vg = 20 v
 solve init
 solve vdrain=0
-# vg = 20 v
 solve vgate=0 vstep=2 vfinal=20 name=gate
 log outf=gan_mosfet_output_vg20.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
+# vg = 6 v
 solve init
 solve vdrain=0
-# vg = 6 v
 solve vgate=0 vstep=3 vfinal=6 name=gate
 log outf=gan_mosfet_output_vg06.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 8 v
-solve vgate=8
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=8 name=gate
 log outf=gan_mosfet_output_vg08.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 10 v
-solve vgate=10
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=10 name=gate
 log outf=gan_mosfet_output_vg10.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 12 v
-solve vgate=12
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=12 name=gate
 log outf=gan_mosfet_output_vg12.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 14 v
-solve vgate=14
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=14 name=gate
 log outf=gan_mosfet_output_vg14.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 16 v
-solve vgate=16
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=16 name=gate
 log outf=gan_mosfet_output_vg16.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 18 v
-solve vgate=18
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=18 name=gate
 log outf=gan_mosfet_output_vg18.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 save outf=gan_mosfet_family.str
 victoryvisual gan_mosfet_family.str
 
-# near-threshold output family
+# near-threshold output family - same fresh start for every gate voltage
+# gate goes up in 1 v steps to the whole volt and then jumps the last fraction
+# vg = 5.0 v
 solve init
 solve vdrain=0
-# vg = 5 v
-solve vgate=5.0
+solve vgate=0 vstep=1 vfinal=5 name=gate
 log outf=gan_mosfet_nt_vg5p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.25 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.25
 log outf=gan_mosfet_nt_vg5p25.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.5 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.5
 log outf=gan_mosfet_nt_vg5p50.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 5.75 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.75
 log outf=gan_mosfet_nt_vg5p75.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
-# vg = 6 v
-solve vgate=6.0
+# vg = 6.0 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
 log outf=gan_mosfet_nt_vg6p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.25 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.25
 log outf=gan_mosfet_nt_vg6p25.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.5 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.5
 log outf=gan_mosfet_nt_vg6p50.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
 # vg = 6.75 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.75
 log outf=gan_mosfet_nt_vg6p75.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
-solve vdrain=40 vstep=-20 vfinal=0 name=drain
-# vg = 7 v
-solve vgate=7.0
+# vg = 7.0 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=7 name=gate
 log outf=gan_mosfet_nt_vg7p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
 solve vdrain=8 vstep=4 vfinal=60 name=drain
