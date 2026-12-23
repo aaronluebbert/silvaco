@@ -1,4 +1,4 @@
-go victorydevice simflags="-P 4 -160"
+go victorydevice simflags="-P 8 -160"
 
 # mesh
 MESH WIDTH=8333333
