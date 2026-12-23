@@ -1,0 +1,199 @@
+go victorydevice simflags="-P 4 -160"
+
+# mesh
+MESH WIDTH=8333333
+X.MESH loc=0    spacing=1.5
+X.MESH loc=5.0  spacing=1.5
+X.MESH loc=8.0  spacing=0.2
+X.MESH loc=10.0 spacing=0.1
+X.MESH loc=10.5 spacing=0.1
+X.MESH loc=11.0 spacing=0.1
+X.MESH loc=12.0 spacing=0.2
+Y.MESH loc=-0.6  spacing=0.2
+Y.MESH loc=-0.05 spacing=0.025
+Y.MESH loc=0     spacing=0.005
+Y.MESH loc=0.3   spacing=0.05
+Y.MESH loc=1.0   spacing=0.15
+Y.MESH loc=3.0   spacing=0.2
+Y.MESH loc=20    spacing=5
+Y.MESH loc=100   spacing=5
+Y.MESH loc=104   spacing=1.5
+Y.MESH loc=106   spacing=1.5
+
+# regions
+REGION number=1 material=SiC
+REGION number=2 material=SiO2 y.max=0
+
+# electrodes
+electrode name=gate material=polysilicon x.min=0 x.max=10.3 y.min=-0.55 y.max=-0.05
+electrode name=source material=aluminum x.min=10.7 x.max=12 y.min=-0.6 y.max=0
+electrode name=drain bottom
+
+# doping
+# drift region
+doping uniform n.type conc=1.2e14 x.min=0 x.max=12 y.min=0 y.max=104
+# p-base
+doping gaussian p.type conc=1e17 x.min=9.83 x.max=12 y.min=0 y.max=1.17 xn.characteristic=0.5 yp.characteristic=0.5
+# n+ source
+doping uniform n.type conc=1e19 x.min=10 x.max=11 y.min=0 y.max=0.3
+# p+ body contact
+doping uniform p.type conc=1e19 x.min=11 x.max=12 y.min=0 y.max=0.5
+# n+ substrate
+doping uniform n.type conc=1e19 x.min=0 x.max=12 y.min=104 y.max=106
+# c-axis is along y, the direction current flows in this cell
+material material=SiC taun0=1e-6 taup0=1e-6 zeta=0 theta=0
+contact name=gate n.poly
+models print altcvt fldmob srh auger bgn
+impact anisotropic
+output con.band val.band
+
+# high drain voltage sweeps - same gate voltages as the main deck
+# drain goes up in 0.5 v steps to 5 v and then in 4 v steps from 8 to 60 v
+# the fine 0.05 v steps below 5 v are in silicon_carbide.in, this deck only needs to get up to 8 v
+# every block starts from a fresh solve and ramps the gate up from zero
+# vg = 20 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=20 name=gate
+log outf=sic_mosfet_output_hv_vg20.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 6 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=3 vfinal=6 name=gate
+log outf=sic_mosfet_output_hv_vg06.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 8 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=8 name=gate
+log outf=sic_mosfet_output_hv_vg08.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 10 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=10 name=gate
+log outf=sic_mosfet_output_hv_vg10.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 12 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=12 name=gate
+log outf=sic_mosfet_output_hv_vg12.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 14 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=14 name=gate
+log outf=sic_mosfet_output_hv_vg14.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 16 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=16 name=gate
+log outf=sic_mosfet_output_hv_vg16.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 18 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=2 vfinal=18 name=gate
+log outf=sic_mosfet_output_hv_vg18.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+
+# near-threshold gate voltages
+# vg = 5.0 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
+log outf=sic_mosfet_nt_hv_vg5p00.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 5.25 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
+solve vgate=5.25
+log outf=sic_mosfet_nt_hv_vg5p25.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 5.5 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
+solve vgate=5.5
+log outf=sic_mosfet_nt_hv_vg5p50.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 5.75 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=5 name=gate
+solve vgate=5.75
+log outf=sic_mosfet_nt_hv_vg5p75.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 6.0 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
+log outf=sic_mosfet_nt_hv_vg6p00.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 6.25 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
+solve vgate=6.25
+log outf=sic_mosfet_nt_hv_vg6p25.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 6.5 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
+solve vgate=6.5
+log outf=sic_mosfet_nt_hv_vg6p50.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 6.75 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=6 name=gate
+solve vgate=6.75
+log outf=sic_mosfet_nt_hv_vg6p75.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+# vg = 7.0 v
+solve init
+solve vdrain=0
+solve vgate=0 vstep=1 vfinal=7 name=gate
+log outf=sic_mosfet_nt_hv_vg7p00.log
+solve vdrain=0.5 vstep=0.5 vfinal=5 name=drain
+solve vdrain=8 vstep=4 vfinal=60 name=drain
+log off
+
+quit

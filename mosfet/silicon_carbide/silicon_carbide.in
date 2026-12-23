@@ -1,4 +1,4 @@
-go victorydevice simflags="-P 8 -160"
+go victorydevice simflags="-P 4 -160"
 
 # mesh
 MESH WIDTH=8333333
@@ -47,15 +47,15 @@ models print altcvt fldmob srh auger bgn
 impact anisotropic
 output con.band val.band
 
-# output family - every block starts from a fresh solve and ramps the gate up from zero
-# a sweep that fails to converge can not carry its bad state into the next block
+# output family - drain up to 5 v only, which is all r_on needs
+# the 8 to 60 v sweeps are in silicon_carbide_highvd.in so a failure up there cannot take these results with it
+# every block starts from a fresh solve and ramps the gate up from zero
 # vg = 20 v
 solve init
 solve vdrain=0
 solve vgate=0 vstep=2 vfinal=20 name=gate
 log outf=sic_mosfet_output_vg20.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 6 v
 solve init
@@ -63,7 +63,6 @@ solve vdrain=0
 solve vgate=0 vstep=3 vfinal=6 name=gate
 log outf=sic_mosfet_output_vg06.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 8 v
 solve init
@@ -71,7 +70,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=8 name=gate
 log outf=sic_mosfet_output_vg08.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 10 v
 solve init
@@ -79,7 +77,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=10 name=gate
 log outf=sic_mosfet_output_vg10.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 12 v
 solve init
@@ -87,7 +84,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=12 name=gate
 log outf=sic_mosfet_output_vg12.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 14 v
 solve init
@@ -95,7 +91,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=14 name=gate
 log outf=sic_mosfet_output_vg14.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 16 v
 solve init
@@ -103,7 +98,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=16 name=gate
 log outf=sic_mosfet_output_vg16.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 18 v
 solve init
@@ -111,7 +105,6 @@ solve vdrain=0
 solve vgate=0 vstep=2 vfinal=18 name=gate
 log outf=sic_mosfet_output_vg18.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 save outf=sic_mosfet_family.str
 victoryvisual sic_mosfet_family.str
@@ -124,7 +117,6 @@ solve vdrain=0
 solve vgate=0 vstep=1 vfinal=5 name=gate
 log outf=sic_mosfet_nt_vg5p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 5.25 v
 solve init
@@ -133,7 +125,6 @@ solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.25
 log outf=sic_mosfet_nt_vg5p25.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 5.5 v
 solve init
@@ -142,7 +133,6 @@ solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.5
 log outf=sic_mosfet_nt_vg5p50.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 5.75 v
 solve init
@@ -151,7 +141,6 @@ solve vgate=0 vstep=1 vfinal=5 name=gate
 solve vgate=5.75
 log outf=sic_mosfet_nt_vg5p75.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 6.0 v
 solve init
@@ -159,7 +148,6 @@ solve vdrain=0
 solve vgate=0 vstep=1 vfinal=6 name=gate
 log outf=sic_mosfet_nt_vg6p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 6.25 v
 solve init
@@ -168,7 +156,6 @@ solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.25
 log outf=sic_mosfet_nt_vg6p25.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 6.5 v
 solve init
@@ -177,7 +164,6 @@ solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.5
 log outf=sic_mosfet_nt_vg6p50.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 6.75 v
 solve init
@@ -186,7 +172,6 @@ solve vgate=0 vstep=1 vfinal=6 name=gate
 solve vgate=6.75
 log outf=sic_mosfet_nt_vg6p75.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 # vg = 7.0 v
 solve init
@@ -194,7 +179,6 @@ solve vdrain=0
 solve vgate=0 vstep=1 vfinal=7 name=gate
 log outf=sic_mosfet_nt_vg7p00.log
 solve vdrain=0.05 vstep=0.05 vfinal=5 name=drain
-solve vdrain=8 vstep=4 vfinal=60 name=drain
 log off
 save outf=sic_mosfet_nt_family.str
 victoryvisual sic_mosfet_nt_family.str
